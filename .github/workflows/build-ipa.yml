@@ -24,6 +24,7 @@ jobs:
       - name: Build (no code signing)
         working-directory: ios/App
         run: |
+          set -o pipefail
           xcodebuild \
             -workspace App.xcworkspace \
             -scheme App \
@@ -31,7 +32,18 @@ jobs:
             -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee "$GITHUB_WORKSPACE/build.log" | tail -n 30
+
+      - name: Show errors
+        if: failure()
+        run: grep -E "error:|fatal" build.log | head -n 30 || true
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: Package unsigned IPA
         run: |
