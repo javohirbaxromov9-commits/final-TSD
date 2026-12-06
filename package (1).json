@@ -1,0 +1,8 @@
+{
+  "name": "lavka-native-plugins",
+  "version": "1.0.0",
+  "description": "iOS replacements for the Android-only 'scanner' and 'Installer' Capacitor plugins",
+  "files": ["ios/", "LavkaNativePlugins.podspec"],
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": ">=7.0.0" }
+}

@@ -1,0 +1,11 @@
+{
+  "appId": "net.yandex.lavka.wms.cap",
+  "appName": "Picker A",
+  "webDir": "www",
+  "server": {
+    "url": "https://wms-picker.eu.cloudretail.tech?cap=true",
+    "allowNavigation": [
+      "https://wms-picker.eu.cloudretail.tech/*"
+    ]
+  }
+}
